@@ -82,8 +82,11 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
       {/* Mobile top bar */}
       <header className="no-print cloud-pattern sticky top-0 z-30 flex items-center gap-3 px-4 py-3 text-white lg:hidden">
-        <Logo className="h-10 w-10" />
-        <span className="flex-1 font-display text-lg font-extrabold gold-text">Kho Sỉ Giỏ Quà QH</span>
+        <Logo className="h-11 w-auto shrink-0 drop-shadow" />
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className="text-[10px] font-semibold tracking-[0.2em] text-gold-200/80 uppercase">Quản trị</div>
+          <div className="truncate font-display text-base font-extrabold whitespace-nowrap gold-text">Kho Sỉ Giỏ Quà QH</div>
+        </div>
         {hydrated && <SyncBadge compact />}
       </header>
 

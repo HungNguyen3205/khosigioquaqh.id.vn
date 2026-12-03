@@ -106,7 +106,7 @@ export function ProductForm({
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-lucky-800 sm:text-4xl">{initial ? "Sửa sản phẩm" : "Thêm sản phẩm"}</h1>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid items-start gap-5 2xl:grid-cols-[minmax(0,1fr)_400px]">
         <div className="space-y-5">
           {/* 1. Thông tin */}
           <Section n={1} title="Thông tin sản phẩm">
@@ -169,61 +169,56 @@ export function ProductForm({
 
           {/* 2. Giá — giống bảng Sheet */}
           <Section n={2} title={`Giá (tính cho 1 ${unit})`}>
-            <div className="grid gap-3 sm:grid-cols-5">
-              <Field label="Giá nhập">
+            <div className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-5">
+              <Col label="Giá nhập">
                 <MoneyInput value={p.costPrice} onChange={(n) => up("costPrice", n)} />
-              </Field>
-              <div>
-                <span className="mb-1.5 flex items-center justify-between text-[13px] font-semibold text-ink/80">
-                  Ship
+              </Col>
+              <Col
+                label={shipByCarton ? "Ship cả thùng" : "Ship"}
+                hint={
                   <button
                     type="button"
-                    className="text-xs font-medium text-lucky-700 hover:underline"
+                    className="font-medium text-lucky-700 hover:underline"
                     onClick={() => {
-                      setShipByCarton(!shipByCarton);
                       setShipCarton(shipByCarton ? 0 : p.shipPerUnit * p.unitsPerCarton);
+                      setShipByCarton(!shipByCarton);
                     }}
                   >
-                    {shipByCarton ? "nhập theo " + unit : "nhập cả thùng"}
+                    {shipByCarton ? `÷ ${p.unitsPerCarton} = ${vnd(p.shipPerUnit)}/${unit}` : "Tính theo thùng"}
                   </button>
-                </span>
+                }
+              >
                 {shipByCarton ? (
-                  <>
-                    <MoneyInput value={shipCarton} onChange={setShipCartonValue} />
-                    <span className="mt-1 block text-xs text-muted">
-                      ÷ {p.unitsPerCarton} {unit} = <b className="num">{vnd(p.shipPerUnit)}</b>/{unit}
-                    </span>
-                  </>
+                  <MoneyInput value={shipCarton} onChange={setShipCartonValue} />
                 ) : (
                   <MoneyInput value={p.shipPerUnit} onChange={(n) => up("shipPerUnit", n)} />
                 )}
-              </div>
-              <div>
-                <span className="mb-1.5 block text-[13px] font-semibold text-ink/80">= Giá vốn</span>
-                <div className="num flex h-[42px] items-center justify-end rounded-xl bg-cream px-3 text-[15px] font-extrabold text-lucky-800 ring-1 ring-line">{vnd(cost)}</div>
-              </div>
-              <Field label="Giá sỉ" hint={<Loi value={loiSi} price={p.wholesalePrice} cost={cost} />}>
+              </Col>
+              <Col label="= Giá vốn" hint="Giá nhập + Ship">
+                <input readOnly tabIndex={-1} value={vnd(cost)} className="input num cursor-default bg-cream pr-3 text-right font-extrabold text-lucky-800" />
+              </Col>
+              <Col label="Giá sỉ" hint={<Loi value={loiSi} price={p.wholesalePrice} cost={cost} />}>
                 <MoneyInput value={p.wholesalePrice} onChange={(n) => up("wholesalePrice", n)} />
-              </Field>
-              <Field label="Giá lẻ" hint={<Loi value={loiLe} price={p.retailPrice} cost={cost} />}>
+              </Col>
+              <Col label="Giá lẻ" hint={<Loi value={loiLe} price={p.retailPrice} cost={cost} />}>
                 <MoneyInput value={p.retailPrice} onChange={(n) => up("retailPrice", n)} />
-              </Field>
+              </Col>
             </div>
-            <p className="mt-4 rounded-xl bg-gold-100/50 px-4 py-2.5 text-sm text-ink/75">
-              <b>Giá vốn</b> = Giá nhập + Ship &nbsp;·&nbsp; <b>Lời</b> = Giá bán − Giá vốn &nbsp;·&nbsp; Gõ nhanh: <code>15k</code> = 15.000
+            <p className="mt-3 text-xs text-muted">
+              <b className="text-ink/70">Lời</b> = Giá bán − Giá vốn · Gõ nhanh <code>15k</code> = 15.000, <code>1tr2</code> = 1.200.000
             </p>
           </Section>
 
           {/* 3. Kho & hiển thị */}
           <Section n={3} title="Kho & hiển thị">
-            <div className="grid gap-4 sm:grid-cols-6">
-              <Field label="Màu có sẵn" className="sm:col-span-3">
+            <div className="grid gap-4 sm:grid-cols-4">
+              <Field label="Màu có sẵn" className="sm:col-span-2">
                 <input className="input" value={p.colors} onChange={(e) => up("colors", e.target.value)} placeholder="Đỏ, Vàng, Xanh" />
               </Field>
-              <Field label={`Tồn kho (${unit})`} className="sm:col-span-1">
+              <Field label={`Tồn kho (${unit})`}>
                 <input className="input num" type="number" value={p.stock} onChange={(e) => up("stock", parseInt(e.target.value) || 0)} />
               </Field>
-              <Field label="Tình trạng" className="sm:col-span-2">
+              <Field label="Tình trạng">
                 <select className="input" value={p.status} onChange={(e) => up("status", e.target.value as StockStatus)}>
                   {(Object.keys(STOCK_STATUS) as StockStatus[]).map((s) => (
                     <option key={s} value={s}>
@@ -235,16 +230,16 @@ export function ProductForm({
 
               {p.category === "gio-qua" && (
                 <>
-                  <Field label="Phân khúc" className="sm:col-span-3">
+                  <Field label="Phân khúc" className="sm:col-span-2">
                     <input className="input" value={p.segment ?? ""} onChange={(e) => up("segment", e.target.value)} placeholder="Set tiết kiệm / chỉn chu / cao cấp" />
                   </Field>
-                  <Field label="Lấy từ bao nhiêu set thì tính giá sỉ" className="sm:col-span-3">
+                  <Field label="Giá sỉ khi lấy từ (set)" className="sm:col-span-2">
                     <input className="input num" type="number" value={p.minWholesale ?? ""} onChange={(e) => up("minWholesale", parseInt(e.target.value) || undefined)} />
                   </Field>
                 </>
               )}
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-cream px-4 py-3 ring-1 ring-line sm:col-span-6">
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl bg-cream px-4 py-3 ring-1 ring-line sm:col-span-4">
                 <input type="checkbox" className="h-4 w-4 accent-lucky-600" checked={!p.hidden} onChange={(e) => up("hidden", !e.target.checked)} />
                 <span className="text-sm">
                   <b>Hiện trên trang khách</b>
@@ -254,7 +249,7 @@ export function ProductForm({
                 </span>
               </label>
 
-              <Field label="Ghi chú (chỉ mình bạn thấy)" className="sm:col-span-6">
+              <Field label="Ghi chú (chỉ mình bạn thấy)" className="sm:col-span-4">
                 <textarea className="input min-h-[70px]" value={p.note ?? ""} onChange={(e) => up("note", e.target.value)} />
               </Field>
             </div>
@@ -262,7 +257,7 @@ export function ProductForm({
         </div>
 
         {/* 4. Ảnh */}
-        <Section n={4} title="Ảnh" className="lg:sticky lg:top-6">
+        <Section n={4} title="Ảnh" className="2xl:sticky 2xl:top-6">
           <span className="mb-1.5 block text-[13px] font-semibold text-ink/80">
             Ảnh chính <span className="font-normal text-muted">(trống thì lấy ảnh màu đầu tiên)</span>
           </span>
@@ -351,6 +346,17 @@ export function ProductForm({
           </Button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Một cột trong hàng giá: nhãn 1 dòng, ô nhập, dòng ghi chú nhỏ — các cột luôn thẳng hàng */
+function Col({ label, hint, children }: { label: string; hint?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <div className="mb-1.5 truncate text-[13px] font-semibold whitespace-nowrap text-ink/80">{label}</div>
+      {children}
+      <div className="mt-1 min-h-4 truncate text-xs text-muted">{hint}</div>
     </div>
   );
 }

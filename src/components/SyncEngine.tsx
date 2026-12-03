@@ -61,7 +61,7 @@ export function SyncBadge({ compact }: { compact?: boolean }) {
     <button
       title={status === "error" ? error : "Bấm để đồng bộ ngay"}
       onClick={() => syncNow().catch(() => {})}
-      className={`flex w-full items-center gap-2 rounded-xl text-left text-sm ${compact ? "p-1.5 text-gold-200" : "bg-black/15 px-3 py-2.5 text-white/85 hover:bg-black/25"}`}
+      className={`flex items-center gap-2 rounded-xl text-left text-sm ${compact ? "shrink-0 p-2 text-gold-200 hover:bg-black/15" : "w-full bg-black/15 px-3 py-2.5 text-white/85 hover:bg-black/25"}`}
     >
       <span className="text-gold-200">{m.icon}</span>
       {!compact && <span className="truncate">{m.text}</span>}
