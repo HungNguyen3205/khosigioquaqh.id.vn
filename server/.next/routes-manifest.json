@@ -23,6 +23,14 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/admin/san-pham/[id]",
+      "regex": "^/admin/san\\-pham/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/admin/san\\-pham/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/img/[id]",
       "regex": "^/api/img/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -85,6 +93,12 @@
       "regex": "^/admin/san\\-pham(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/san\\-pham(?:/)?$"
+    },
+    {
+      "page": "/admin/san-pham/moi",
+      "regex": "^/admin/san\\-pham/moi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/san\\-pham/moi(?:/)?$"
     },
     {
       "page": "/admin/tao-don",

@@ -7,9 +7,9 @@ globalThis.__BUILD_MANIFEST = {
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/OiEoVPKDDEJozOJTjPp1T/_buildManifest.js",
-    "static/OiEoVPKDDEJozOJTjPp1T/_ssgManifest.js",
-    "static/OiEoVPKDDEJozOJTjPp1T/_clientMiddlewareManifest.js"
+    "static/JdKHAu40VeJJGRuSzw1iB/_buildManifest.js",
+    "static/JdKHAu40VeJJGRuSzw1iB/_ssgManifest.js",
+    "static/JdKHAu40VeJJGRuSzw1iB/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/34uj27_zmv66t.js",
@@ -120,6 +120,28 @@ globalThis.__BUILD_MANIFEST = {
       ]
     },
     "/admin/(panel)/san-pham/page": {
+      "otherChunks": [
+        "static/chunks/34uj27_zmv66t.js",
+        "static/chunks/2m7z1zbibcxn9.js",
+        "static/chunks/0meycdbvo9ko-.js",
+        "static/chunks/3f59deov-4q1z.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/admin/(panel)/san-pham/[id]/page": {
+      "otherChunks": [
+        "static/chunks/34uj27_zmv66t.js",
+        "static/chunks/2m7z1zbibcxn9.js",
+        "static/chunks/0meycdbvo9ko-.js",
+        "static/chunks/3f59deov-4q1z.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/admin/(panel)/san-pham/moi/page": {
       "otherChunks": [
         "static/chunks/34uj27_zmv66t.js",
         "static/chunks/2m7z1zbibcxn9.js",

@@ -8,6 +8,8 @@
   "/admin/(panel)/don-hang/page": "app/admin/(panel)/don-hang/page.js",
   "/admin/(panel)/khach-hang/page": "app/admin/(panel)/khach-hang/page.js",
   "/admin/(panel)/page": "app/admin/(panel)/page.js",
+  "/admin/(panel)/san-pham/[id]/page": "app/admin/(panel)/san-pham/[id]/page.js",
+  "/admin/(panel)/san-pham/moi/page": "app/admin/(panel)/san-pham/moi/page.js",
   "/admin/(panel)/san-pham/page": "app/admin/(panel)/san-pham/page.js",
   "/admin/(panel)/tao-don/page": "app/admin/(panel)/tao-don/page.js",
   "/admin/login/page": "app/admin/login/page.js",

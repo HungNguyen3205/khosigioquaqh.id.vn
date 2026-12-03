@@ -8,6 +8,8 @@
   "/admin/(panel)/don-hang/page": "/admin/don-hang",
   "/admin/(panel)/khach-hang/page": "/admin/khach-hang",
   "/admin/(panel)/page": "/admin",
+  "/admin/(panel)/san-pham/[id]/page": "/admin/san-pham/[id]",
+  "/admin/(panel)/san-pham/moi/page": "/admin/san-pham/moi",
   "/admin/(panel)/san-pham/page": "/admin/san-pham",
   "/admin/(panel)/tao-don/page": "/admin/tao-don",
   "/admin/login/page": "/admin/login",

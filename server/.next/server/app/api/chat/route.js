@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/chat/route.js")
-R.c("server/chunks/_124bmsk-gwjxa._.js")
+R.c("server/chunks/_05jfj0kqz4-80._.js")
 R.c("server/chunks/[root-of-the-server]__0j3m0n6qgjg0d._.js")
 R.c("server/chunks/node_modules_@anthropic-ai_sdk_1d4g5sm01dxwq._.js")
 R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
