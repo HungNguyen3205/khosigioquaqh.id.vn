@@ -7,7 +7,6 @@ import type { Category, Product, StockStatus } from "@/lib/types";
 import { CATEGORIES, STOCK_STATUS } from "@/lib/constants";
 import { stripVN, unitCost, vnd } from "@/lib/calc";
 import { Badge, Button, Confirm, PageHeader, toast } from "@/components/ui";
-import { ProductForm } from "@/components/ProductForm";
 import { ColorDots, ProductImage } from "@/components/ProductImage";
 import { deleteDriveFile } from "@/lib/sync";
 import { allImageIds } from "@/lib/colors";
@@ -23,8 +22,6 @@ export default function ProductsPage() {
   const [supplier, setSupplier] = useState("all");
   const [sort, setSort] = useState<SortKey>("name");
   const [view, setView] = useState<"table" | "grid">("table");
-  const [editing, setEditing] = useState<Product | null>(null);
-  const [formOpen, setFormOpen] = useState(false);
   const [toDelete, setToDelete] = useState<Product | null>(null);
 
   const suppliers = useMemo(() => Array.from(new Set(products.map((p) => p.supplier).filter(Boolean))).sort(), [products]);
@@ -58,14 +55,8 @@ export default function ProductsPage() {
 
   const stockValue = useMemo(() => products.reduce((s, p) => s + p.stock * unitCost(p), 0), [products]);
 
-  const openNew = () => {
-    setEditing(null);
-    setFormOpen(true);
-  };
-  const openEdit = (p: Product) => {
-    setEditing(p);
-    setFormOpen(true);
-  };
+  const openNew = () => router.push("/admin/san-pham/moi");
+  const openEdit = (p: Product) => router.push(`/admin/san-pham/${encodeURIComponent(p.id)}`);
   const quickAdd = (p: Product) => {
     addToDraft(p);
     toast(`Đã thêm “${p.name}” vào đơn`);
@@ -241,17 +232,6 @@ export default function ProductsPage() {
         </div>
       )}
 
-      <ProductForm
-        open={formOpen}
-        initial={editing}
-        suppliers={suppliers}
-        onClose={() => setFormOpen(false)}
-        onSave={(p) => {
-          saveProduct(p);
-          setFormOpen(false);
-          toast(editing ? "Đã lưu thay đổi" : "Đã thêm sản phẩm mới");
-        }}
-      />
       <Confirm
         open={!!toDelete}
         title="Xoá sản phẩm?"
