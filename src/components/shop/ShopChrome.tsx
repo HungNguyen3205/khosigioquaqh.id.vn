@@ -46,7 +46,7 @@ export function ShopHeader() {
       <div className="border-b border-line bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:px-6">
           <Link href="/" onClick={() => set({ q: "", cat: "all" })} className="flex shrink-0 items-center gap-2.5">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-lucky-600 to-lucky-800 p-1 shadow-md shadow-lucky-600/30 sm:w-16">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-lucky-600 to-lucky-800 p-1.5 shadow-md shadow-lucky-600/30 sm:h-16 sm:w-16">
               <Logo className="h-full w-full" />
             </span>
             <span className="hidden text-[11px] leading-tight font-semibold tracking-[0.2em] text-gold-600 uppercase lg:block">

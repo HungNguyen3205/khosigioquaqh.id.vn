@@ -288,12 +288,18 @@ function ProductModal() {
 
   if (!p) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-lucky-900/40 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={close}>
-      <div onMouseDown={(e) => e.stopPropagation()} className="pop-in relative max-h-[94vh] w-full overflow-y-auto rounded-t-3xl bg-paper shadow-lift sm:max-w-4xl sm:rounded-3xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-lucky-900/40 pt-14 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={close}>
+      {/* Chiều cao theo phần màn hình nhìn thấy (dvh) để không bị thanh địa chỉ điện thoại che; nút ✕ đứng yên khi cuộn */}
+      <div
+        onMouseDown={(e) => e.stopPropagation()}
+        className="pop-in relative flex max-h-[calc(100dvh-3.5rem)] w-full flex-col overflow-hidden rounded-t-3xl bg-paper shadow-lift sm:max-h-[92dvh] sm:max-w-4xl sm:rounded-3xl"
+      >
         <button onClick={close} className="absolute top-3 right-3 z-10 rounded-full bg-white/90 p-2 text-muted shadow hover:text-lucky-700" aria-label="Đóng">
           <X size={20} />
         </button>
-        <Detail key={p.id} p={p} onDone={close} />
+        <div className="overflow-y-auto overscroll-contain">
+          <Detail key={p.id} p={p} onDone={close} />
+        </div>
       </div>
     </div>
   );
