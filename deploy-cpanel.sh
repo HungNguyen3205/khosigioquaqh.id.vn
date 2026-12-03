@@ -5,6 +5,11 @@
 #  Mở cPanel → Terminal, dán:
 #    bash <(curl -fsSL https://raw.githubusercontent.com/HungNguyen3205/khosigioquaqh.id.vn/main/deploy-cpanel.sh)
 #
+#  Hoặc bằng git (script này có sẵn trong nhánh release):
+#    git clone -b release https://github.com/HungNguyen3205/khosigioquaqh.id.vn.git ~/khosigioquaqh
+#    cd ~/khosigioquaqh && bash deploy-cpanel.sh
+#  Cập nhật bằng git:  cd ~/khosigioquaqh && git pull && touch tmp/restart.txt
+#
 #  Lần đầu: tải code, tạo cơ sở dữ liệu MySQL + user, tạo .env, tạo Node.js App, khởi động.
 #  Lần sau: chạy lại đúng lệnh trên để cập nhật bản mới nhất (dữ liệu & .env giữ nguyên).
 #

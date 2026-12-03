@@ -40,14 +40,29 @@ jobs:
           cat > release/package.json <<'EOF'
           { "name": "kho-si-gio-qua", "private": true, "main": "app.js", "scripts": { "start": "node app.js" } }
           EOF
-          printf '.env\n/data/\n/tmp/\n/node_modules\n' > release/.gitignore
+          cp deploy-cpanel.sh release/
+          printf '.env\n/data/\n/tmp/\n/node_modules\nstderr.log\n' > release/.gitignore
+          # cPanel → Git Version Control → "Deploy HEAD Commit" chạy các lệnh này: khởi động lại web
+          cat > release/.cpanel.yml <<'EOF'
+          ---
+          deployment:
+            tasks:
+              - /bin/mkdir -p $HOME/khosigioquaqh/tmp
+              - /bin/touch $HOME/khosigioquaqh/tmp/restart.txt
+          EOF
           echo "Bản build tự động từ ${GITHUB_SHA::7} — không sửa trực tiếp nhánh này." > release/README.md
 
-      - name: Đẩy lên nhánh release
+      - name: Commit nối tiếp vào nhánh release (để hosting git pull được)
         run: |
+          URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          if git clone -q --depth 1 -b release "$URL" old-release 2>/dev/null; then
+            mv old-release/.git release/.git
+          else
+            git -C release init -q -b release
+          fi
           cd release
-          git init -q -b release
           git add -A
+          if git diff --cached --quiet; then echo "Không có thay đổi"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Release ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" release
+          git push "$URL" HEAD:release
