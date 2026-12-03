@@ -33,7 +33,8 @@ jobs:
       - name: Gom bản release
         run: |
           mkdir -p release
-          cp -r .next/standalone release/server
+          # -L: chép thư viện thật thay cho symlink (VD .next/node_modules/mysql2-<hash>)
+          cp -rL .next/standalone release/server
           rm -f release/server/.env release/server/.env.production
           cp app.js release/
           cat > release/package.json <<'EOF'
