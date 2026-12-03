@@ -1,0 +1,3 @@
+module.exports=[61349,a=>{"use strict";let b=new Map;a.s(["U",0,a=>a.headers.get("x-forwarded-for")?.split(",")[0].trim()||a.headers.get("x-real-ip")||"local","c",0,function(a,c,d){let e=Date.now(),f=b.get(a);if(!f||f.reset<e){if(b.set(a,{count:1,reset:e+d}),b.size>5e3)for(let[a,c]of b)c.reset<e&&b.delete(a);return!0}return f.count++,f.count<=c}])}];
+
+//# sourceMappingURL=src_lib_server_rateLimit_ts_1rv68v83pp0kn._.js.map
