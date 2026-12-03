@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - /bin/mkdir -p $HOME/khosigioquaqh/tmp
+    - /bin/touch $HOME/khosigioquaqh/tmp/restart.txt
