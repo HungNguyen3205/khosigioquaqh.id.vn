@@ -27,5 +27,7 @@
   "/api/chat/route": "/api/chat",
   "/api/img/[id]/route": "/api/img/[id]",
   "/api/orders/route": "/api/orders",
-  "/api/orders/track/route": "/api/orders/track"
+  "/api/orders/track/route": "/api/orders/track",
+  "/apple-icon.png/route": "/apple-icon.png",
+  "/icon.png/route": "/icon.png"
 }

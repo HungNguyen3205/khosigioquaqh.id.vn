@@ -1,6 +1,6 @@
 var R=require("../../../../chunks/ssr/[turbopack]_runtime.js")("server/app/admin/(panel)/khach-hang/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__0q-b0jaka4fd7._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_1u-xso1hnme98.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0frdi0u4x55m6._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_1wwaushoucv6h.js")
 R.c("server/chunks/ssr/[root-of-the-server]__0j2v3x9uljxmu._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__09syein-ti_xr._.js")
@@ -13,5 +13,5 @@ R.c("server/chunks/ssr/[root-of-the-server]__1s1jt_gyc2eoy._.js")
 R.c("server/chunks/ssr/_1k8821gw3qi3r._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_compiled_@edge-runtime_cookies_index_1kiz_an963mbg.js")
 R.c("server/chunks/ssr/1oeh_server_app_admin_(panel)_khach-hang_page_actions_mjs_1-n0igon4emlg._.js")
-R.m(40668)
-module.exports=R.m(40668).exports
+R.m(70589)
+module.exports=R.m(70589).exports

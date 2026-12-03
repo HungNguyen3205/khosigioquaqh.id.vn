@@ -1,6 +1,6 @@
 var R=require("../../../chunks/ssr/[turbopack]_runtime.js")("server/app/(shop)/tra-cuu/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1q6j9k4e3c1vp._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_0i_8a0jil0i1i.js")
+R.c("server/chunks/ssr/[root-of-the-server]__1y-1eshkal8qn._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_0rkas9trzg48k.js")
 R.c("server/chunks/ssr/[root-of-the-server]__0rz5d58v268ou._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__0j2v3x9uljxmu._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js")
@@ -14,5 +14,5 @@ R.c("server/chunks/ssr/node_modules_next_dist_13lpn_aj5p_88._.js")
 R.c("server/chunks/ssr/[externals]__0xl7btti1h4fh._.js")
 R.c("server/chunks/ssr/src_0jzgt-r5td3hr._.js")
 R.c("server/chunks/ssr/_next-internal_server_app_(shop)_tra-cuu_page_actions_mjs_0236il6cws735._.js")
-R.m(65781)
-module.exports=R.m(65781).exports
+R.m(86711)
+module.exports=R.m(86711).exports

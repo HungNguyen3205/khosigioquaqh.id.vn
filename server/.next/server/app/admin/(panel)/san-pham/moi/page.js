@@ -1,6 +1,6 @@
 var R=require("../../../../../chunks/ssr/[turbopack]_runtime.js")("server/app/admin/(panel)/san-pham/moi/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__1tndji20s7-fd._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_0r8tqtx7r3ck0.js")
+R.c("server/chunks/ssr/[root-of-the-server]__15rp9j0p4c9rb._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_1eyvo1i8vq_fe.js")
 R.c("server/chunks/ssr/[root-of-the-server]__0j2v3x9uljxmu._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__09syein-ti_xr._.js")
@@ -13,5 +13,5 @@ R.c("server/chunks/ssr/[root-of-the-server]__1s1jt_gyc2eoy._.js")
 R.c("server/chunks/ssr/_1k8821gw3qi3r._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_compiled_@edge-runtime_cookies_index_1kiz_an963mbg.js")
 R.c("server/chunks/ssr/1oeh_server_app_admin_(panel)_san-pham_moi_page_actions_mjs_0b-w4q1t5z7sy._.js")
-R.m(76770)
-module.exports=R.m(76770).exports
+R.m(32236)
+module.exports=R.m(32236).exports
