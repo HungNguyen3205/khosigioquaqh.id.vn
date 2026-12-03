@@ -1,0 +1,11 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# dữ liệu & bí mật
+data/
+.env*.local
+*.zip
+.env
+/release

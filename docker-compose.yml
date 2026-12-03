@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    image: kho-si-gio-qua
+    container_name: kho-si-gio-qua
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOSTNAME: 0.0.0.0 # trong container luôn mở mọi địa chỉ
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    volumes:
+      # Dữ liệu (db.json, tài khoản, ảnh tải lên) nằm ngoài container — nhớ sao lưu thư mục này
+      - ./data:/app/data

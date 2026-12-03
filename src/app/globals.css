@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-serif), Georgia, serif;
+
+  --color-cream: #fff8ef;
+  --color-paper: #fffdf9;
+  --color-ink: #2b1a14;
+  --color-muted: #7c6a60;
+  --color-line: #f0e2d2;
+
+  --color-lucky-50: #fff1ee;
+  --color-lucky-100: #ffdfd8;
+  --color-lucky-200: #ffbfb2;
+  --color-lucky-500: #e2412b;
+  --color-lucky-600: #c8281a;
+  --color-lucky-700: #a51d14;
+  --color-lucky-800: #7f1610;
+  --color-lucky-900: #5c100c;
+
+  --color-gold-100: #fff3cf;
+  --color-gold-200: #ffe49a;
+  --color-gold-300: #fbd166;
+  --color-gold-400: #f2b636;
+  --color-gold-500: #d99a16;
+  --color-gold-600: #b07a0c;
+
+  --shadow-soft: 0 1px 2px rgb(92 16 12 / 0.04), 0 8px 24px -8px rgb(92 16 12 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(92 16 12 / 0.06), 0 18px 40px -12px rgb(92 16 12 / 0.25);
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(200 40 26 / 0.07) 1px, transparent 0),
+    radial-gradient(1200px 500px at 100% -10%, rgb(251 209 102 / 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(226 65 43 / 0.08), transparent 60%);
+  background-size: 22px 22px, auto, auto;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hoạ tiết mây cát tường cho sidebar */
+.cloud-pattern {
+  background-color: var(--color-lucky-700);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgb(255 228 154 / 0.18), transparent 35%),
+    radial-gradient(circle at 90% 85%, rgb(255 228 154 / 0.14), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ffe49a' stroke-opacity='.10' stroke-width='1.5'%3E%3Cpath d='M10 40a10 10 0 0 1 20 0a10 10 0 0 1 20 0'/%3E%3Cpath d='M50 80a10 10 0 0 1 20 0a10 10 0 0 1 20 0'/%3E%3Cpath d='M-30 80a10 10 0 0 1 20 0a10 10 0 0 1 20 0'/%3E%3Ccircle cx='60' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff3cf 0%, #fbd166 55%, #d99a16 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer components {
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: white;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input:focus {
+  border-color: var(--color-lucky-500);
+  box-shadow: 0 0 0 4px rgb(226 65 43 / 0.12);
+}
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #ead6c2; border-radius: 99px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-in 0.22s ease-out both; }
+
+@keyframes fly {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.tap:active { animation: fly 0.2s ease-out; }
+
+@media print {
+  body { background: white !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+}
+.print-only { display: none; }
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+.slide-in { animation: slide-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+.float-y { animation: float-y 5s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* ---------- Trang trí Tết ---------- */
+/* Cá chép: bơi qua lại theo đường lượn, lật mặt khi quay đầu */
+@keyframes koi-swim {
+  0%   { transform: translate(0, 0) scaleX(1); }
+  22%  { transform: translate(-38vw, -18px) scaleX(1); }
+  45%  { transform: translate(-62vw, 10px) scaleX(1); }
+  50%  { transform: translate(-64vw, 0) scaleX(-1); }
+  72%  { transform: translate(-30vw, -22px) scaleX(-1); }
+  95%  { transform: translate(-2vw, 6px) scaleX(-1); }
+  100% { transform: translate(0, 0) scaleX(1); }
+}
+.koi-swim { animation: koi-swim 26s ease-in-out infinite; will-change: transform; z-index: 5; }
+@keyframes koi-bob {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+.koi-bob { width: 100%; height: 100%; animation: koi-bob 3.2s ease-in-out infinite; }
+@keyframes koi-tail { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(10deg); } }
+.koi-tail { animation: koi-tail 0.9s ease-in-out infinite; }
+@keyframes koi-fin { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+.koi-fin { animation: koi-fin 1.1s ease-in-out infinite; }
+@keyframes koi-bubble {
+  0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(-22px, -46px) scale(1.15); opacity: 0; }
+}
+.koi-bubble { transform-box: fill-box; transform-origin: center; animation: koi-bubble 2.6s ease-out infinite; }
+.koi-bubble.b2 { animation-delay: 0.8s; }
+.koi-bubble.b3 { animation-delay: 1.6s; }
+
+@keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.sway { transform-origin: 50% 0; animation: sway 4.2s ease-in-out infinite; }
+.sway-slow { transform-origin: 50% 0; animation: sway 6s ease-in-out infinite; }
+@keyframes wiggle { 0%, 100% { transform: rotate(-4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-4px); } }
+.wiggle { animation: wiggle 2.8s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 18s linear infinite; }
+
+@keyframes petal-fall {
+  0% { transform: translate(0, -5vh); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(var(--drift, 60px), 108vh); opacity: 0; }
+}
+.petal-fall { animation: petal-fall linear infinite; }
+@keyframes petal-spin { 0% { transform: rotate(0) rotateX(0); } 100% { transform: rotate(360deg) rotateX(360deg); } }
+.petal-spin { animation: petal-spin linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .koi-swim, .koi-bob, .koi-tail, .koi-fin, .koi-bubble, .sway, .sway-slow, .wiggle, .twinkle, .spin-slow, .float-y { animation: none !important; }
+}
+
+/* Thần Tài */
+@keyframes thantai-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+.thantai-bob { transform-origin: 50% 100%; animation: thantai-bob 2.6s ease-in-out infinite; }
+@keyframes tt-ingot { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-10deg) translateY(-3px); } }
+.tt-ingot { animation: tt-ingot 1.8s ease-in-out infinite; }
+@keyframes tt-scroll { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(4deg); } }
+.tt-scroll { animation: tt-scroll 2.6s ease-in-out infinite; }
+@keyframes tt-coins { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.tt-coins { animation: tt-coins 1.3s ease-in-out infinite; }
+@keyframes coin-drop {
+  0% { transform: translateY(-10px) rotateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(170px) rotateY(720deg); opacity: 0; }
+}
+.coin-drop { animation: coin-drop 1.4s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .thantai-bob, .tt-ingot, .tt-scroll, .tt-coins { animation: none !important; }
+}
+
+/* Túi tiền phun trào */
+@keyframes money-erupt {
+  0% { transform: translate(-50%, 0) scale(.3) rotate(0); opacity: 0; }
+  12% { opacity: 1; }
+  55% { transform: translate(calc(-50% + var(--dx) * .7), var(--up)) scale(1) rotate(calc(var(--rot) * .6)); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), 30px) scale(.85) rotate(var(--rot)); opacity: 0; }
+}
+.money-erupt { opacity: 0; animation: money-erupt 2s cubic-bezier(.25,.6,.4,1) infinite both; }
+@keyframes bag-shake {
+  0%, 100% { transform: rotate(0) scale(1); }
+  20% { transform: rotate(-4deg) scale(1.03, .97); }
+  40% { transform: rotate(4deg) scale(.98, 1.03); }
+  60% { transform: rotate(-2deg) scale(1.02, .98); }
+}
+.bag-shake { transform-origin: 50% 100%; animation: bag-shake 1.1s ease-in-out infinite; }
+@keyframes money-glow { 0%, 100% { transform: scale(.9); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+.money-glow { animation: money-glow 1.8s ease-in-out infinite; }
+@keyframes money-rays { to { transform: rotate(360deg); } }
+.money-rays { animation: money-rays 14s linear infinite; }
+
+/* Hộp hướng dẫn đăng nhập */
+@keyframes shine-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(320%) skewX(-20deg); } }
+.shine-sweep { animation: shine-sweep 3.2s ease-in-out infinite; }
+@keyframes cta-pulse { 0% { box-shadow: 0 0 0 0 rgba(232, 64, 44, .55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(232, 64, 44, 0); } }
+.cta-pulse { animation: cta-pulse 1.8s ease-out infinite; }
+@keyframes key-wiggle { 0%, 70%, 100% { transform: rotate(0); } 78% { transform: rotate(-18deg); } 86% { transform: rotate(14deg); } 93% { transform: rotate(-6deg); } }
+.key-wiggle { animation: key-wiggle 2.4s ease-in-out infinite; }
+@keyframes pop-bounce { 0% { transform: scale(.6) translateY(16px); opacity: 0; } 60% { transform: scale(1.04) translateY(-3px); opacity: 1; } 100% { transform: scale(1) translateY(0); } }
+.pop-bounce { animation: pop-bounce .7s cubic-bezier(.3,1.4,.5,1) .35s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .money-erupt, .money-glow, .money-rays, .bag-shake, .shine-sweep, .cta-pulse, .key-wiggle { animation: none !important; }
+  .money-erupt { display: none; }
+}

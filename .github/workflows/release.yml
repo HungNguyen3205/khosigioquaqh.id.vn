@@ -1,0 +1,52 @@
+# Mỗi lần đẩy code lên main: build bản chạy cho Linux và ghi vào nhánh "release".
+# Hosting cPanel chỉ cần kéo nhánh release về (không phải build — hosting thường thiếu RAM để build).
+name: Build release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Gom bản release
+        run: |
+          mkdir -p release
+          cp -r .next/standalone release/server
+          rm -f release/server/.env release/server/.env.production
+          cp app.js release/
+          cat > release/package.json <<'EOF'
+          { "name": "kho-si-gio-qua", "private": true, "main": "app.js", "scripts": { "start": "node app.js" } }
+          EOF
+          printf '.env\n/data/\n/tmp/\n/node_modules\n' > release/.gitignore
+          echo "Bản build tự động từ ${GITHUB_SHA::7} — không sửa trực tiếp nhánh này." > release/README.md
+
+      - name: Đẩy lên nhánh release
+        run: |
+          cd release
+          git init -q -b release
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Release ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" release
